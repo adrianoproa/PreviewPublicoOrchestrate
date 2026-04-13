@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Zella Preview</title>
+    </head>
+    <body>
+        <div id="root"></div>
+
+        <script>
+            window.wxOConfiguration = {
+                orchestrationID: "93786cf852c24f1996c852ed6dbb3de4_0de21ad1-31cf-4a5e-ba56-bc95f55a26df",
+                hostURL: "https://us-south.watson-orchestrate.cloud.ibm.com",
+                rootElementID: "root",
+                deploymentPlatform: "ibmcloud",
+                crn: "crn:v1:bluemix:public:watsonx-orchestrate:us-south:a/93786cf852c24f1996c852ed6dbb3de4:0de21ad1-31cf-4a5e-ba56-bc95f55a26df::",
+                chatOptions: {
+                    agentId: "6ab4b88e-af2a-4fb9-b43f-79b5c3579906", 
+                    agentEnvironmentId: "43f2b4a3-9259-46eb-b752-a062c5820723",
+                },
+                layout: {
+                    form: "fullscreen-overlay",
+                    showOrchestrateHeader: false,
+                    width: "600px",
+                    height: "600px",
+                },
+            };
+
+            setTimeout(function () {
+                const script = document.createElement("script");
+                script.src = `${window.wxOConfiguration.hostURL}/wxochat/wxoLoader.js?embed=true`;
+                script.addEventListener("load", function () {
+                    wxoLoader.init();
+                });
+                document.head.appendChild(script);
+            }, 0);
+        </script>
+    </body>
+</html>
